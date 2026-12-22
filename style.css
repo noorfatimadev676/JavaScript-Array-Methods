@@ -1,0 +1,604 @@
+
+/* =========================================
+   ARRAYLAB - PROFESSIONAL DASHBOARD
+   Step 3: Main Stylesheet
+========================================= */
+
+/* 1. Google Font */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* 2. CSS Variables */
+:root {
+    --primary: #6558e8;
+    --primary-dark: #5043d1;
+    --primary-light: #eeecff;
+    --dark: #17182b;
+    --text: #62647a;
+    --muted: #9294a7;
+    --background: #f6f7fc;
+    --white: #ffffff;
+    --border: #e9eaf2;
+    --green: #159b70;
+    --green-bg: #e5f7f0;
+    --orange: #d88929;
+    --orange-bg: #fff4e4;
+    --red: #dc535b;
+    --red-bg: #ffeded;
+    --shadow: 0 12px 35px rgba(34, 35, 70, 0.055);
+    --radius: 18px;
+}
+
+/* 3. Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+/* 4. Header */
+.header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--dark);
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.header-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    background: #f5f4ff;
+    padding: 9px 14px;
+    border-radius: 30px;
+}
+
+/* 5. Hero Section */
+.hero {
+    min-height: 310px;
+    margin: 35px 0;
+    padding: 55px 60px;
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,.17), transparent 28%),
+        linear-gradient(120deg, #28264e, #5549c9 65%, #7668ed);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    color: var(--white);
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 670px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    margin-bottom: 12px;
+}
+
+.hero .eyebrow {
+    color: #c9c4ff;
+}
+
+.hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(34px, 5vw, 53px);
+    line-height: 1.13;
+    letter-spacing: -1.8px;
+    margin-bottom: 17px;
+}
+
+.hero h1 span {
+    color: #c9c4ff;
+}
+
+.hero p {
+    color: #dedcff;
+    max-width: 540px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.hero-badge {
+    width: 145px;
+    height: 145px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+    background: rgba(255,255,255,.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+}
+
+.hero-badge span {
+    font-family: 'Outfit', sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.hero-badge small {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-top: 8px;
+    color: #dedcff;
+}
+
+/* 6. Statistics Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 42px;
+}
+
+.stat-card {
+    padding: 25px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 17px 38px rgba(34, 35, 70, .09);
+}
+
+.stat-card p {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.stat-card h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+/* 7. Common Section Heading */
+.dashboard-section,
+.methods-section,
+.output-section {
+    margin-bottom: 42px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 27px;
+    letter-spacing: -.7px;
+}
+
+.product-count {
+    padding: 8px 14px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* 8. Product Dashboard */
+.dashboard-section {
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.toolbar {
+    display: grid;
+    grid-template-columns: 1fr 210px 190px;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.toolbar input,
+.toolbar select {
+    width: 100%;
+    min-height: 47px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0 15px;
+    outline: none;
+    color: var(--dark);
+    background: #fcfcfe;
+    font-size: 13px;
+    transition: border .2s ease, box-shadow .2s ease;
+}
+
+.toolbar input:focus,
+.toolbar select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(101, 88, 232, .1);
+}
+
+.toolbar input::placeholder {
+    color: #a5a6b5;
+}
+
+/* 9. Product Table */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+thead {
+    background: #f7f7fc;
+}
+
+th {
+    padding: 15px 17px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .8px;
+}
+
+td {
+    padding: 17px;
+    border-bottom: 1px solid #f0f0f5;
+    font-size: 13px;
+    color: var(--text);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #fafaff;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status.available {
+    color: var(--green);
+    background: var(--green-bg);
+}
+
+.status.low {
+    color: var(--orange);
+    background: var(--orange-bg);
+}
+
+.status.out {
+    color: var(--red);
+    background: var(--red-bg);
+}
+
+/* 10. Array Method Cards */
+.methods-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.method-card {
+    padding: 23px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform .25s ease, border-color .25s ease;
+}
+
+.method-card:hover {
+    transform: translateY(-5px);
+    border-color: #c9c3ff;
+}
+
+.method-card > span {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 17px;
+}
+
+.method-card h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.method-card p {
+    color: var(--text);
+    font-size: 12px;
+    min-height: 43px;
+    margin-bottom: 17px;
+}
+
+.method-card button {
+    width: 100%;
+    padding: 10px;
+    background: var(--primary);
+    border: none;
+    border-radius: 9px;
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.method-card button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* 11. Output Section */
+.output-box {
+    background: #191a2e;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.output-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    background: #22233a;
+    color: #eeeeff;
+    font-size: 12px;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.live-indicator {
+    color: #62dfac;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#methodOutput {
+    min-height: 150px;
+    padding: 25px;
+    color: #a8e6c9;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-x: auto;
+}
+
+/* 12. Footer */
+.footer {
+    margin-top: 60px;
+    padding: 28px 0;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.footer p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 4px 0;
+}
+
+/* 13. Accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(101, 88, 232, .35);
+    outline-offset: 3px;
+}
+
+/* 14. Responsive Design */
+@media (max-width: 950px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .methods-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .toolbar input {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 650px) {
+    .container {
+        width: min(100% - 30px, 1180px);
+    }
+
+    .header-content {
+        min-height: 65px;
+    }
+
+    .header-tag {
+        font-size: 8px;
+        letter-spacing: .7px;
+        padding: 7px 9px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 38px 25px;
+        margin: 22px 0;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-badge {
+        width: 100px;
+        height: 100px;
+        align-self: flex-end;
+    }
+
+    .hero-badge span {
+        font-size: 36px;
+    }
+
+    .stats-grid {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .stat-card h2 {
+        font-size: 27px;
+    }
+
+    .stat-card p {
+        font-size: 11px;
+    }
+
+    .dashboard-section {
+        padding: 20px 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 22px;
+    }
+
+    .toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar input {
+        grid-column: auto;
+    }
+
+    .methods-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .method-card {
+        padding: 17px;
+    }
+
+    .method-card h3 {
+        font-size: 18px;
+    }
+
+    .method-card p {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    .methods-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* 15. Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
